@@ -3,12 +3,11 @@ import { FadeIn } from "./FadeIn";
 
 // Larry Lowe's approved author's note — reproduce in full, unedited.
 const note = [
-  "I’ve always had a pretty wild imagination, and I’ve never needed much encouragement to let it wander into places it probably shouldn’t.",
-  "The First Resident of Briar Glen came from that imagination, but also from something much more serious. I’ve long been fascinated by the darker parts of our history, especially the things people would rather forget. Some of those things haven’t disappeared. They’ve simply found different ways of showing up. Our history contains enough real horror as it is.",
-  "Somewhere along the way, those thoughts became a story about a little girl, her grandmother, an old house in Virginia, and a rather peculiar lady named Emma who has a habit of turning up where she isn’t expected. As Chelsea discovers, some things from the past refuse to stay there.",
-  "I had a wonderful time creating these characters and deciding just how much trouble they were going to find themselves in. Now it’s your turn to step inside Briar Glen and discover what has been hiding in plain sight all along.",
-  "I hope the story gives you a few good scares, keeps you guessing, and leaves you thinking about a thing or two long after you’ve finished reading.",
-  "And if Emma happens to make you a little uncomfortable, well, history can do that when you look deep enough into its darker corners. Don’t say I didn’t warn you.",
+  { id: "author-note-1", text: "My imagination has always taken me to places outside of myself. Places that can be fantastical, yet often deeply meaningful." },
+  { id: "author-note-2", text: "The First Resident of Briar Glen is a story I wanted to tell, rooted in the very real horrors of history, human cruelty and the disturbing reality that the consequences of our actions can endure long after we are gone." },
+  { id: "author-note-3", text: "The premise, story, characters, historical setting and narrative direction are my own. Throughout the development of the novel, I employed contemporary creative technologies, including artificial intelligence, as tools for editing and formatting within my editorial process." },
+  { id: "author-note-4", text: "Every aspect of the finished work reflects my creative direction, editorial judgment and, most importantly, my imagination." },
+  { id: "author-note-5", text: "The First Resident of Briar Glen is my story and my vision. It is my hope that you will allow your own imagination to run free and enjoy the journey." }
 ];
 
 export function AuthorSection() {
@@ -36,8 +35,8 @@ export function AuthorSection() {
             A Note from the Author
           </h2>
           <div className="mt-8 space-y-5 font-serif text-[20px] leading-[1.6] text-aged">
-            {note.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+            {note.map(({ id, text }) => (
+              <p key={id}>{text}</p>
             ))}
           </div>
           <p className="mt-8 font-serif text-2xl italic text-antique">Larry Lowe</p>

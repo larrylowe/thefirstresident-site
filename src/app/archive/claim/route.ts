@@ -36,8 +36,8 @@ export async function GET(request: NextRequest) {
 
     // Optionally verify against the configured ebook price ID
     const expectedPriceId = process.env.STRIPE_PRICE_ID_EBOOK;
-    if (expectedPriceId && session.line_items?.data?.length) {
-      const hasPriceMatch = session.line_items.data.some(
+    if (expectedPriceId) {
+      const hasPriceMatch = session.line_items?.data?.some(
         (item) => item.price?.id === expectedPriceId
       );
       if (!hasPriceMatch) {

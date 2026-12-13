@@ -7,8 +7,8 @@ export function HistorySection() {
     <article id="history" className="relative flex flex-col border-antique/15 md:border-r" style={{ scrollMarginTop: "80px" }}>
       <div className="relative aspect-[16/10] w-full">
         <Image
-          src="/images/Section%205%20History.png"
-          alt="A handmade cloth figure from Heathrow, 1830s, among candles and antique objects"
+          src="/images/charlotte-heathrow.webp"
+          alt="Charlotte approaches the Heathrow plantation house along a tree-lined path in 1830s Virginia"
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
           className="object-cover"
@@ -26,7 +26,7 @@ export function HistorySection() {
           purpose, though some things have proved considerably harder to leave behind.
         </p>
         <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-aged/55">
-          Image · Heathrow, 1830s · A handmade cloth figure
+          Image · Heathrow, 1830s · Charlotte approaches the house
         </p>
         <div className="mt-auto pt-8">
           <p className="mb-3 text-sm leading-6 text-aged/75">

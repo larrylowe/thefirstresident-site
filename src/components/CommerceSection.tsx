@@ -4,9 +4,14 @@ import { CheckoutNotice } from "./CheckoutNotice";
 import { FadeIn } from "./FadeIn";
 
 const includes = [
-  "The complete novel: Prelude and twenty chapters",
-  "Instant download",
+  "The complete novel: Prelude plus 27 chapters",
+  "PDF and EPUB included with instant digital delivery",
   "Access to the Whitmore Investigation archive",
+];
+
+const amazonEditions = [
+  { name: "Amazon Kindle", price: "$4.99", url: process.env.AMAZON_KINDLE_URL },
+  { name: "Amazon Paperback", price: "$14.99", url: process.env.AMAZON_PAPERBACK_URL },
 ];
 
 export function CommerceSection({ price }: { price: string }) {
@@ -46,10 +51,17 @@ export function CommerceSection({ price }: { price: string }) {
             ))}
           </ul>
           <div className="mt-9 flex flex-col items-center gap-4 sm:flex-row md:items-center">
-            <BuyButton className="w-full px-9 text-sm sm:w-auto">Buy the Ebook</BuyButton>
+            <BuyButton className="w-full px-9 text-sm sm:w-auto">Buy Direct</BuyButton>
             <span className="text-xs text-aged/70">Secure checkout by Stripe</span>
           </div>
           <CheckoutNotice />
+          {amazonEditions.some(({ url }) => url) && (
+            <ul aria-label="Amazon editions" className="mt-6 space-y-2 text-sm text-aged">
+              {amazonEditions.filter(({ url }) => url).map(({ name, price, url }) => (
+                <li key={name}><a className="underline hover:text-antique" href={url}>{name} · {price}</a></li>
+              ))}
+            </ul>
+          )}
         </FadeIn>
       </div>
     </section>

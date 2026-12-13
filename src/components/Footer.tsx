@@ -11,7 +11,6 @@ const footerLinks = [
   { href: "/archive", label: "Archive", external: false },
   { href: "#author", label: "From the Author", external: false },
   { href: "/buy", label: "Buy the Ebook", external: false },
-  { href: "/privacy", label: "Terms of Use", external: false },
   { href: "/privacy", label: "Privacy", external: false },
 ];
 

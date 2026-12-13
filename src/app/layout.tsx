@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The First Resident of Briar Glen",
     description: "Nine-year-old Chelsea Parker visits Briar Glen and discovers that one resident has been waiting for her family to return.",
-    type: "website"
+    images: [{ url: "/images/book-cover-final.png", alt: "The First Resident of Briar Glen by Larry Lowe" }], type: "website"
   },
   other: {
     "facebook-domain-verification": "zfr6f9q466r88tqbvvst2nf0ns148x",

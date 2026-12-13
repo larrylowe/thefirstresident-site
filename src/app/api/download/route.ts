@@ -60,7 +60,7 @@ type Format = keyof typeof FORMATS;
  */
 function candidatePaths(format: Format): string[] {
   const { filename, envVar } = FORMATS[format];
-  const paths = ["ebooks/" + filename];
+  const paths = ["ebooks/r3/" + filename, "ebooks/" + filename];
   const configured = process.env[envVar]?.trim().replace(/^\/+/, "");
   const ext = format === "pdf" ? /\.pdf$/i : /\.epub$/i;
   if (configured && /^[\w ./-]+$/.test(configured) && ext.test(configured)) {

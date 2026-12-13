@@ -29,7 +29,7 @@ export function ArchivesSection() {
           accounts. Unlocked with the ebook, and best opened after you finish it.
         </p>
         <p className="mt-4 text-sm leading-6 text-aged/75">
-          Every ebook purchase includes access. After checkout you go straight into the
+          Every direct ebook purchase includes access. After checkout you go straight into the
           archive, and you can restore access later with your checkout email.
         </p>
         <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.22em] text-aged/55">Contains spoilers</p>
