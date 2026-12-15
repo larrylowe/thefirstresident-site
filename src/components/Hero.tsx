@@ -23,7 +23,7 @@ function Cover({ className = "", sizes }: { className?: string; sizes: string })
   );
 }
 
-export function Hero({ price }: { price: string }) {
+export function Hero({ price, showHeathrow = false }: { price: string; showHeathrow?: boolean }) {
   const [showVideo, setShowVideo] = useState(false);
 
   return (
@@ -74,6 +74,11 @@ export function Hero({ price }: { price: string }) {
                 before anyone else is ready to admit it.
               </p>
 
+              {showHeathrow && (
+                <a href="/heathrow" className="mt-4 inline-block border-b border-antique/70 py-2 text-xs uppercase tracking-[0.18em] text-antique transition hover:text-parchment">
+                  Enter Heathrow
+                </a>
+              )}
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <BuyButton className="w-full px-6 text-sm sm:w-auto">Buy the Ebook · ${price}</BuyButton>
                 <div className="grid grid-cols-2 gap-3 sm:contents">

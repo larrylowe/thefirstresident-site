@@ -1,0 +1,7 @@
+.env*
+.git
+.next
+node_modules
+.claude
+updated-site.zip
+thefirstresident-site

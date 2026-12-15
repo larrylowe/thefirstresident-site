@@ -3,7 +3,7 @@ import { BuyButton } from "./BuyButton";
 import { FadeIn } from "./FadeIn";
 
 /** Archive: the purchase-exclusive Whitmore Investigation. Content stays behind /archive's access check. */
-export function ArchivesSection() {
+export function ArchivesSection({ showArchiveHistory = false }: { showArchiveHistory?: boolean }) {
   return (
     <article id="archives" className="relative flex flex-col" style={{ scrollMarginTop: "80px" }}>
       <div className="relative aspect-[16/10] w-full">
@@ -33,6 +33,16 @@ export function ArchivesSection() {
           archive, and you can restore access later with your checkout email.
         </p>
         <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.22em] text-aged/55">Contains spoilers</p>
+        {showArchiveHistory && (
+          <div className="mt-6">
+            <p className="mb-3 text-sm leading-6 text-aged/75">
+              The deeper history lives in the Whitmore Investigation archive, included with the ebook.
+            </p>
+            <a href="/archive" className="text-xs font-medium uppercase tracking-[0.22em] text-antique transition hover:text-parchment">
+              Explore the History in the Archive →
+            </a>
+          </div>
+        )}
         <div className="mt-auto flex flex-col gap-4 pt-8 sm:flex-row sm:items-center">
           <BuyButton className="px-6 text-xs">Buy the Ebook to Enter</BuyButton>
           <a

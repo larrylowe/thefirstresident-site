@@ -15,3 +15,6 @@ tsconfig.tsbuildinfo
 !public/**/*.pdf
 .vercel
 .env*.local
+
+# Locally staged licensed Heathrow runtime
+/public/heathrow-runtime/

@@ -4,6 +4,8 @@ import { ChelseaSection } from "@/components/ChelseaSection";
 import { VideoSection } from "@/components/VideoSection";
 import { PreludeSection } from "@/components/PreludeSection";
 import { CommerceSection } from "@/components/CommerceSection";
+import { HeathrowFeature } from "@/components/HeathrowFeature";
+import { heathrowEnabled } from "@/lib/heathrow";
 import { HistorySection } from "@/components/HistorySection";
 import { ArchivesSection } from "@/components/ArchivesSection";
 import { AuthorSection } from "@/components/AuthorSection";
@@ -32,19 +34,19 @@ export default async function Home() {
 
   return (
     <main>
-      <Navbar price={price} />
-      <Hero price={price} />
+      <Navbar price={price} showHeathrow={heathrowEnabled} />
+      <Hero price={price} showHeathrow={heathrowEnabled} />
       <ChelseaSection />
       <VideoSection price={price} />
       <PreludeSection />
       <CommerceSection price={price} />
       <section aria-label="History and Archive" className="grid grid-cols-1 border-t border-antique/15 bg-[#0d0b09] md:grid-cols-2">
-        <HistorySection />
-        <ArchivesSection />
+        {heathrowEnabled ? <HeathrowFeature /> : <HistorySection />}
+        <ArchivesSection showArchiveHistory={heathrowEnabled} />
       </section>
       <AuthorSection />
       <CTASection price={price} />
-      <Footer />
+      <Footer showHeathrow={heathrowEnabled} />
       <StickyBuyBar price={price} />
       <PrivacyNotice />
     </main>

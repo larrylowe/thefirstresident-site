@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><base href="/heathrow-runtime/8f3084ec663d0dc09a8e/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Heathrow: An Immersive Historical Experience</title>
+<meta name="description" content="Enter a Virginia plantation in the early 1830s. Explore its grounds, examine its records and discover the disturbing origins of The First Resident of Briar Glen. Free to explore.">
+<link rel="canonical" href="https://www.thefirstresident.com/heathrow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.thefirstresident.com/heathrow">
+<meta property="og:title" content="Before it was Briar Glen, it was Heathrow.">
+<meta property="og:description" content="Enter a Virginia plantation in the early 1830s. Explore its grounds, examine its records and discover the disturbing origins of The First Resident of Briar Glen. Free to explore.">
+<meta property="og:image" content="https://www.thefirstresident.com/images/heathrow-cotton-field.jpg">
+<meta property="og:image:alt" content="Cotton rows and the quarters in the Heathrow experience">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Before it was Briar Glen, it was Heathrow.">
+<meta name="twitter:description" content="Enter a Virginia plantation in the early 1830s. Explore its grounds, examine its records and discover the disturbing origins of The First Resident of Briar Glen. Free to explore.">
+<meta name="twitter:image" content="https://www.thefirstresident.com/images/heathrow-cotton-field.jpg"><link rel="stylesheet" href="style.css"><link rel="icon" href="data:,"></head><body>
+<canvas id="glass" aria-label="First-person view of Heathrow" tabindex="0"></canvas>
+<div id="study" aria-hidden="true"><img src="study.webp"><img hidden src="empty.webp"></div>
+<main id="start"><div><small>The First Resident of Briar Glen</small><h1>Heathrow</h1>
+<p>Enter Heathrow, Virginia, in the early 1830s.</p><p>Explore the realities of slavery through the places, objects and records of a plantation built upon forced labor and human suffering.</p>
+<p class="warning">This experience addresses physical and sexual violence, forced labor and family separation, and contains sudden sounds.</p>
+<p id="orientation-advice" role="note">For more room to move and read, turn your phone sideways.</p><label class="option"><input type="checkbox" id="quiet"> Reduce sudden movement and sounds</label>
+<label class="option"><input type="checkbox" id="ambience" checked> Environmental sound</label>
+<button id="introExit">Exit Heathrow</button><button id="enter" disabled>Preparing the field…</button></div></main>
+<div id="hud" hidden><header><small><i></i> REC <span id="place">Cotton rows</span></small><button id="journal" aria-label="Investigation Journal">Journal</button><button id="light" aria-pressed="false">Light</button><button id="sound" aria-pressed="false">Sound</button><button id="exit">Exit Heathrow</button></header>
+<button id="tag" hidden></button><div id="directions"><button id="prev" aria-label="Walk back">←</button><button id="guide">Weighing shed →</button></div>
+<div id="keyboard"><button id="controls" aria-label="Show controls"><kbd>W</kbd><br><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></button><span>Walk</span></div>
+<div id="caption" role="status"></div>
+<div id="help">Drag to look · Tap the ground or use WASD to walk · F for light</div>
+<div id="pad" aria-label="Drag to walk"><b></b></div></div>
+<aside id="note" hidden aria-label="Field note"><div id="reading"><small id="number"></small><h2></h2><p id="description"></p><button id="more" hidden>The Ownership of a Body</button><details id="source"><summary>Historical Evidence</summary><p class="warning" id="credit"></p><div id="related"></div></details><p id="hint"></p></div><div class="actions"><button id="back">Return to investigation</button> <button id="leave">Exit Heathrow</button></div></aside>
+<div id="veil" hidden></div><section id="closing" hidden>
+ <button id="closingExit">Exit Heathrow</button><div id="closingCopy"><h2>You have walked through Heathrow.</h2>
+ <p>You have seen what its fields demanded, what its records concealed and what its inhabitants endured.</p>
+ <p>But you have only begun to discover what happened there.</p>
+ <p>Some of Heathrow's secrets would survive long after the last harvest.</p>
+ <div id="invite" hidden><h3>THE FIRST RESIDENT OF BRIAR GLEN</h3><small>A Novel by Larry Lowe</small>
+ <p>Discover the story that began at Heathrow.</p>
+ <nav><a href="https://www.thefirstresident.com/#buy">EXPLORE THE NOVEL</a><a href="https://www.thefirstresident.com/#prelude">READ THE FREE PRELUDE</a></nav>
+ <footer><a href="https://www.thefirstresident.com/">Return to the Website</a><button id="replay">Replay Heathrow</button></footer></div></div>
+ <img hidden id="cover" src="cover.png" alt="The First Resident of Briar Glen by Larry Lowe">
+</section>
+<section id="modern" hidden><span id="message"></span><button id="wear">Put on the glasses</button><button id="door">Open door</button><button id="again" hidden>Replay Heathrow</button><button id="quit">Exit Heathrow</button></section>
+<dialog id="book"><small>Recording glasses</small><h2>Investigation Journal</h2><p id="tips"></p><p class="warning">Heathrow is a literary reconstruction based on <em>The First Resident of Briar Glen</em>. Historical Evidence distinguishes the source material from the novel.</p><section id="near"></section><div id="entries"></div><div class="actions"><button id="resume">Resume</button> <button id="finish">Exit Heathrow</button></div></dialog>
+<script type="module" src="app.js"></script></body></html>
