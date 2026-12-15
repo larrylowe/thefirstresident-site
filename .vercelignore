@@ -1,0 +1,9 @@
+# Never upload the author-review package from this checkout.
+/public/heathrow-runtime/
+.env*
+.git
+.next
+node_modules
+.claude
+updated-site.zip
+thefirstresident-site

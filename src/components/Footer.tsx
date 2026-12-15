@@ -14,7 +14,10 @@ const footerLinks = [
   { href: "/privacy", label: "Privacy", external: false },
 ];
 
-export function Footer() {
+export function Footer({ showHeathrow = false }: { showHeathrow?: boolean }) {
+  const links = showHeathrow
+    ? footerLinks.map((link) => link.href === "#history" ? { href: "/heathrow", label: "Heathrow", external: false } : link)
+    : footerLinks;
   return (
     <footer id="footer" className="border-t border-antique/20 bg-charcoal pt-14 pb-24 md:pb-10">
       <div className="mx-auto max-w-screen-xl px-6 md:px-10">
@@ -33,7 +36,7 @@ export function Footer() {
           {/* Nav links */}
           <nav aria-label="Footer navigation">
             <ul className="flex flex-col gap-3">
-              {footerLinks.map((link) => (
+              {links.map((link) => (
                 <li key={link.label}>
                   {link.external ? (
                     <a
@@ -44,7 +47,7 @@ export function Footer() {
                     >
                       {link.label}
                     </a>
-                  ) : link.href.startsWith("/") && link.href !== "/buy" ? (
+                  ) : link.href.startsWith("/") && link.href !== "/buy" && link.href !== "/heathrow" ? (
                     <Link
                       href={link.href}
                       className="text-[11px] uppercase tracking-[0.16em] text-aged/70 transition hover:text-antique"

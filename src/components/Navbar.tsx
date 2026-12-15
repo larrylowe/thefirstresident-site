@@ -17,7 +17,10 @@ const navLinks = [
   { href: "/archive",  label: "Archive" },
 ];
 
-export function Navbar({ price }: { price?: string }) {
+export function Navbar({ price, showHeathrow = false }: { price?: string; showHeathrow?: boolean }) {
+  const links = showHeathrow
+    ? navLinks.map((link) => link.href === "/#history" ? { href: "/heathrow", label: "Explore Heathrow" } : link)
+    : navLinks;
   const [open, setOpen] = useState(false);
   const priceLabel = price ? ` · $${price}` : "";
 
@@ -37,7 +40,7 @@ export function Navbar({ price }: { price?: string }) {
 
         {/* Desktop nav links */}
         <div className="hidden items-center gap-6 xl:flex 2xl:gap-8">
-          {navLinks.map((link) => (
+          {links.map((link) => (
             <a
               key={link.label}
               href={link.href}
@@ -74,7 +77,7 @@ export function Navbar({ price }: { price?: string }) {
       {open && (
         <div className="border-t border-antique/20 bg-charcoal px-6 py-7 xl:hidden">
           <div className="flex flex-col gap-5">
-            {navLinks.map((link) => (
+            {links.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
