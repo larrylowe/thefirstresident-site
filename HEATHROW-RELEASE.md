@@ -32,3 +32,9 @@ The linked Vercel project is `thefirstresident-site` (`prj_1uDKJaJBuvzE9Q19DseAb
 After clearance, prepare the allowlisted artifact through the authorized build and upload workflow. The production enable flag is `HEATHROW_RELEASE=approved`. It requires a staged entry file. Browser smoke-test the complete protected candidate before assigning the production alias. Check the live route, asset MIME types, checkout navigation without completing payment, Prelude, Archive restriction and alias-to-commit mapping after release. Physical smartphone validation is outstanding.
 
 If a future production release regresses, roll back the production alias in Vercel to the verified READY deployment `dpl_HXXpbdLPX3PK2PjP3qgkSjb7xeyr` after confirming it is still the intended pre-release deployment. Verify both public paths and access gates, revert the integration commit on main if needed and keep the approved master available privately. No environment variable, production alias, payment setting or live website policy was changed during this integration. Additional expenditure is $0.
+
+## Author release authorization
+
+The author confirmed commercial usage rights for the supplied ElevenLabs recordings, including Bark B and its derivatives, and browser distribution rights for the modified canine assets. The author authorized production release. This records the author's confirmation. The original provenance records remain in the private master. Permissions were not independently verified for this release.
+
+The manifest-verified runtime is now staged in Git for the existing Vercel Git workflow. The tracked release flag in src/lib/heathrow.ts enables both the protected branch preview and production. Earlier private-only procedures above describe the pre-clearance checkpoint. The saved Vercel deployment remains the rollback target.

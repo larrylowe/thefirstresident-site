@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
       { key: "Cache-Control", value: "no-cache" },
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "Content-Security-Policy", value: "default-src 'self'; img-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" },
-      ...(!process.env.VERCEL ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
+      ...(process.env.VERCEL_ENV !== "production" ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
     ];
     return [
       { source: "/heathrow", headers: documentHeaders },

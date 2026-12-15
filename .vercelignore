@@ -1,5 +1,3 @@
-# Never upload the author-review package from this checkout.
-/public/heathrow-runtime/
 .env*
 .git
 .next
