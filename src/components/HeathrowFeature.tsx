@@ -32,10 +32,7 @@ export function HeathrowFeature() {
           <a href="/heathrow" className="inline-block bg-antique px-6 py-4 text-sm font-medium tracking-widest text-charcoal transition hover:bg-aged">
             ENTER HEATHROW
           </a>
-          <p className="mt-4 text-sm leading-relaxed text-aged">Free to explore · No purchase or registration required · Sound recommended</p>
-          <p className="mt-3 text-xs leading-relaxed text-aged/80">
-            Contains disturbing historical subject matter, references to physical and sexual violence, and sudden sounds.
-          </p>
+          <p className="mt-3 text-sm leading-relaxed text-aged">Free to explore · No purchase or registration required · Sound recommended</p>
         </div>
       </FadeIn>
     </article>
