@@ -12,10 +12,10 @@ import { EbookDownloads, OwnershipNote, type Remaining } from "@/components/Eboo
 import { allowance, getDownloadRecord, newRecord } from "@/lib/downloadRecords";
 import { getPaidAt } from "@/lib/purchase";
 import { MetaPurchaseEvent } from "@/components/MetaPurchaseEvent";
-import { metaPurchaseFor, type MetaPurchase } from "@/lib/metaPurchase";
+import { metaPurchaseFor, purchaseEventId, type MetaPurchase } from "@/lib/metaPurchase";
 
 type Props = {
-  searchParams: Promise<{ session_id?: string; meta_test?: string }>;
+  searchParams: Promise<{ session_id?: string; meta_test?: string; meta_demo?: string }>;
 };
 
 function downloadHref(sessionId: string, format: "pdf" | "epub"): string {
@@ -55,8 +55,16 @@ export default async function SuccessPage({ searchParams }: Props) {
     }
   }
 
+  // TEMPORARY preview-only test harness (reverted before merge): renders the
+  // Purchase component with a synthetic payload, no Stripe session involved.
+  const demo =
+    process.env.VERCEL_ENV !== "production" && params.meta_demo === "1"
+      ? { value: 4.99, currency: "USD", eventId: purchaseEventId("cs_demo_preview_test"), dryRun: params.meta_test !== "1" }
+      : null;
+
   return (
     <main className="min-h-screen bg-charcoal px-5 py-32 text-parchment">
+      {demo && <MetaPurchaseEvent {...demo} />}
       <div className="mx-auto max-w-2xl rounded-sm border border-antique/25 bg-moss p-6 sm:p-10">
 
         {isPaid && sessionId ? (
