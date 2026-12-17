@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackPurchaseClick } from "@/lib/trackPurchaseClick";
 
 const variants = {
   gold: "bg-antique text-charcoal hover:bg-aged",
@@ -16,17 +17,22 @@ export function BuyButton({
   children = "Buy the Ebook",
   className = "px-7 text-sm",
   variant = "gold",
+  placement = "page",
 }: {
   children?: React.ReactNode;
   className?: string;
   variant?: keyof typeof variants;
+  placement?: string;
 }) {
   const [loading, setLoading] = useState(false);
 
   return (
     <a
       href="/buy"
-      onClick={() => setLoading(true)}
+      onClick={() => {
+        trackPurchaseClick("direct_ebook", placement);
+        setLoading(true);
+      }}
       aria-busy={loading}
       className={`inline-flex items-center justify-center gap-2 rounded-sm py-4 text-center font-medium uppercase tracking-[0.18em] transition ${variants[variant]} ${loading ? "pointer-events-none opacity-70" : ""} ${className}`}
     >

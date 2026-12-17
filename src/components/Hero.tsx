@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Play } from "lucide-react";
 import { useState } from "react";
 import { BuyButton } from "./BuyButton";
+import { AmazonEditionsLine } from "./AmazonEditions";
 import { FadeIn } from "./FadeIn";
 
 const VIDEO_EMBED_URL = "https://www.youtube.com/embed/pOdHt66Bue4?autoplay=1&rel=0&modestbranding=1";
@@ -80,7 +81,7 @@ export function Hero({ price, showHeathrow = false }: { price: string; showHeath
                 </a>
               )}
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <BuyButton className="w-full px-6 text-sm sm:w-auto">Buy the Ebook · ${price}</BuyButton>
+                <BuyButton placement="hero" className="w-full px-6 text-sm sm:w-auto">Buy the Ebook · ${price}</BuyButton>
                 <div className="grid grid-cols-2 gap-3 sm:contents">
                   <a
                     href="#prelude"
@@ -97,6 +98,7 @@ export function Hero({ price, showHeathrow = false }: { price: string; showHeath
                   </button>
                 </div>
               </div>
+              <AmazonEditionsLine placement="hero" />
 
               <button
                 onClick={() => setShowVideo(true)}

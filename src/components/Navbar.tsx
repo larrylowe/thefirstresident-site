@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackPurchaseClick } from "@/lib/trackPurchaseClick";
 import { Menu, X } from "lucide-react";
 import { HalloweenRibbon } from "./HalloweenRibbon";
 
@@ -55,6 +56,7 @@ export function Navbar({ price, showHeathrow = false }: { price?: string; showHe
           {/* Buy CTA — always visible */}
           <a
             href="/buy"
+            onClick={() => trackPurchaseClick("direct_ebook", "navbar")}
             className="whitespace-nowrap bg-antique px-3 py-2 text-[10px] font-medium uppercase tracking-[0.16em] text-charcoal transition hover:bg-aged sm:px-4 sm:py-2.5 md:text-[11px]"
           >
             <span className="xl:hidden">Buy{price ? ` $${price}` : " the Ebook"}</span>
@@ -89,7 +91,10 @@ export function Navbar({ price, showHeathrow = false }: { price?: string; showHe
             ))}
             <a
               href="/buy"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                trackPurchaseClick("direct_ebook", "mobile_menu");
+                setOpen(false);
+              }}
               className="mt-3 bg-antique px-6 py-3 text-center text-sm uppercase tracking-[0.2em] text-charcoal transition hover:bg-aged"
             >
               Buy the Ebook{priceLabel}

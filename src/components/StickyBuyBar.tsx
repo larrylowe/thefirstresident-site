@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { trackPurchaseClick } from "@/lib/trackPurchaseClick";
 
 /** Mobile-only buy bar, shown once the hero's own Buy button has scrolled away. */
 export function StickyBuyBar({ price }: { price: string }) {
@@ -33,6 +34,7 @@ export function StickyBuyBar({ price }: { price: string }) {
       <a
         href="/buy"
         tabIndex={visible ? 0 : -1}
+        onClick={() => trackPurchaseClick("direct_ebook", "mobile_sticky_bar")}
         className="block w-full bg-antique py-3.5 text-center text-xs font-medium uppercase tracking-[0.2em] text-charcoal"
       >
         Buy the Ebook · ${price}

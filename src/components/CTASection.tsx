@@ -31,7 +31,7 @@ export function CTASection({ price }: { price: string }) {
           </h2>
 
           <div className="mt-8 md:mt-9">
-            <BuyButton variant="dark" className="px-6 text-xs sm:px-9 sm:text-sm">
+            <BuyButton placement="closing_invitation" variant="dark" className="px-6 text-xs sm:px-9 sm:text-sm">
               Accept the Invitation · ${price}
             </BuyButton>
           </div>
