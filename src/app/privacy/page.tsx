@@ -68,6 +68,11 @@ export default function PrivacyPage() {
               measurement, attribution, and audience matching. This helps improve the relevance and
               effectiveness of advertising without requiring us to share full payment information.
             </p>
+            <p className="mt-4">
+              When an ebook purchase is completed on this website, the Meta Pixel may record that a
+              purchase occurred, with its price, currency, and a random purchase reference. We do not send
+              your name, email address, or payment details to Meta with this event.
+            </p>
           </section>
 
           <section>
@@ -117,6 +122,10 @@ export default function PrivacyPage() {
             <p>
               You may adjust cookie, browser, and advertising preferences through your browser settings,
               device settings, or the privacy tools provided by advertising platforms.
+            </p>
+            <p className="mt-4">
+              If you choose Reject in our privacy notice, or your browser sends a Global Privacy Control
+              signal, this website will not load the Meta Pixel in that browser.
             </p>
             <p className="mt-4">
               You may also choose not to purchase the ebook or not to contact us directly if you do not
