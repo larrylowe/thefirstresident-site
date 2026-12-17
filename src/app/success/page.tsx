@@ -11,9 +11,11 @@ import { RecoverPurchase } from "@/components/RecoverPurchase";
 import { EbookDownloads, OwnershipNote, type Remaining } from "@/components/EbookDownloads";
 import { allowance, getDownloadRecord, newRecord } from "@/lib/downloadRecords";
 import { getPaidAt } from "@/lib/purchase";
+import { MetaPurchaseEvent } from "@/components/MetaPurchaseEvent";
+import { metaPurchaseFor, type MetaPurchase } from "@/lib/metaPurchase";
 
 type Props = {
-  searchParams: Promise<{ session_id?: string }>;
+  searchParams: Promise<{ session_id?: string; meta_test?: string }>;
 };
 
 function downloadHref(sessionId: string, format: "pdf" | "epub"): string {
@@ -27,11 +29,14 @@ export default async function SuccessPage({ searchParams }: Props) {
   let isPaid = false;
   let remaining: Remaining | null = null;
   let inWindow = true;
+  let metaPurchase: MetaPurchase | null = null;
 
   if (sessionId) {
     try {
       const session = await stripe.checkout.sessions.retrieve(sessionId);
       isPaid = session.payment_status === "paid";
+      // Meta Purchase event: paid, live-mode (on production), recent sessions only.
+      metaPurchase = isPaid ? metaPurchaseFor(session, { previewSend: params.meta_test === "1" }) : null;
     } catch {
       isPaid = false;
     }
@@ -66,6 +71,14 @@ export default async function SuccessPage({ searchParams }: Props) {
               Your copy of <em>The First Resident of Briar Glen</em> is ready. Please
               download it below and save it somewhere safe.
             </p>
+            {metaPurchase && (
+              <MetaPurchaseEvent
+                value={metaPurchase.value}
+                currency={metaPurchase.currency}
+                eventId={metaPurchase.eventId}
+                dryRun={metaPurchase.dryRun}
+              />
+            )}
             <OwnershipNote />
             <EbookDownloads
               pdfHref={downloadHref(sessionId, "pdf")}

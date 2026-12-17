@@ -94,6 +94,11 @@ export function PrivacyNotice() {
           <button
             onClick={() => {
               try { localStorage.setItem('cookie-consent', 'rejected'); } catch(e) {}
+              // Stop the Pixel already running on this page (it loaded before the choice).
+              try {
+                const fbq = (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq;
+                fbq?.('consent', 'revoke');
+              } catch(e) {}
               const el = document.getElementById('privacy-notice');
               if (el) el.style.display = 'none';
             }}

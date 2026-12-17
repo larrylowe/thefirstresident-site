@@ -42,6 +42,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
+              (function(){
+              // Honour the privacy notice's Reject choice and Global Privacy
+              // Control: no Pixel at all (see src/lib/adPrivacy.ts).
+              try { if (navigator.globalPrivacyControl === true) return; } catch(e) {}
+              try { if (localStorage.getItem('cookie-consent') === 'rejected') return; } catch(e) {}
               !function(f,b,e,v,n,t,s)
               {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
               n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -52,6 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               'https://connect.facebook.net/en_US/fbevents.js');
               fbq('init', '950959717764812');
               fbq('track', 'PageView');
+              })();
             `,
           }}
         />
