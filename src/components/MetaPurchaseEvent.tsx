@@ -34,7 +34,8 @@ const WAIT_MS = 10_000;
 
 export function MetaPurchaseEvent({ value, currency, eventId, dryRun }: Props) {
   useEffect(() => {
-    const key = STORAGE_PREFIX + eventId;
+    // Dry runs use their own key so a later real test send is not blocked.
+    const key = (dryRun ? STORAGE_PREFIX + "dry_" : STORAGE_PREFIX) + eventId;
     const w = window as unknown as { fbq?: Fbq; __briarGlenPurchase?: unknown };
 
     if (adTrackingOptedOut()) {
